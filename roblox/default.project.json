@@ -1,0 +1,15 @@
+{
+  "name": "Yakline",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Route": {"$path": "src/Route.luau"},
+      "Rules": {"$path": "src/Rules.luau"},
+      "Ride": {"$className": "RemoteEvent"}
+    },
+    "Players": {"$properties": {"CharacterAutoLoads": false}},
+    "Workspace": {"$properties": {"StreamingEnabled":false}},
+    "ServerScriptService": {"Course": {"$path": "src/Course.server.luau"}},
+    "StarterPlayer": {"StarterPlayerScripts":{"Yakline": {"$path": "src/Yakline.client.luau"}}}
+  }
+}
