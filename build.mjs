@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import fs from 'node:fs';
+const read=f=>fs.readFileSync(f,'utf8');
+const bundle=await build({entryPoints:['src/main.js'],bundle:true,write:false,target:'es2020',minify:true,loader:{'.glb':'binary','.webp':'dataurl'},legalComments:'inline'});
+const font=f=>'data:font/woff2;base64,'+fs.readFileSync('assets/'+f+'.woff2').toString('base64');
+const css=read('src/ui.css').replace('CINZEL_FILE',font('cinzel')).replace('DM_FILE',font('dm-sans'));
+const notes=['three','cinzel','dm-sans'].map(f=>read('notices/'+f+'.txt')).join('\n');
+const html=read('src/template.html').replace('STYLE_HERE',()=>css).replace('APP_HERE',()=>bundle.outputFiles[0].text.replaceAll('</script>','<\\/script>')).replace('</body>',()=>'<!--\n'+notes+'-->\n</body>');
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);
+console.log('Total bytes',Buffer.byteLength(html));

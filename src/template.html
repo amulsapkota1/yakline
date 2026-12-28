@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#12232b">
+<title>Yakline · Himalaya Caravan</title>
+<link rel="icon" href="data:,">
+<style>STYLE_HERE</style>
+</head>
+<body data-state="ready">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="sunpeak" viewBox="0 0 116 54" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M2 48 24 28 31 34 54 10 64 22 68 19 82 34 90 27 114 48M18 49 31 37 36 39 53 20 46 36 56 30 64 42 70 33 85 48M32 49 40 43 44 45 52 38M87 40 91 37 101 48" stroke-width="2"/>
+ <path d="M30 29A29 29 0 0 1 84 30M21 22l-6-3M29 12l-4-5M40 5l-1-3M78 8l3-5M88 17l5-4M93 24l6-2"/>
+ <path d="m53 11-3 13-8 3zM64 24l6 1 8 8-9-3zM24 30l-5 10 8-6z" fill="currentColor"/>
+ </symbol>
+ <symbol id="bellIcon" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"><circle cx="16" cy="5" r="3"/><path d="M4 24c6-5 0-16 12-16s6 11 12 16z" fill="currentColor"/><path d="M13 27q3 6 6 0"/></g><path d="M8 20h16" stroke="#985023" stroke-width="2"/></symbol>
+ <symbol id="mount" viewBox="0 0 42 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 27 12 11 16 16 24 3 41 27Z M16 16 9 27 M18 14 23 16 26 12 32 16"/></symbol>
+</defs></svg>
+<canvas id="game" aria-label="A three-lane Himalayan trail. Use left and right arrows, A and D or tap either half of the scene."></canvas>
+<div id="vignette"></div>
+<div id="loading"><svg><use href="#sunpeak"/></svg><span id="loadText">Preparing the caravan</span></div>
+<main id="home" hidden>
+ <section id="title">
+  <svg class="seal"><use href="#sunpeak"/></svg>
+  <h1>Yakline</h1>
+  <div class="sub"><i></i>Himalaya Caravan<i></i></div>
+  <div class="route">
+   <p id="leg" class="over">LEG 01</p>
+   <div id="stops" class="stops">Kathmandu <span class="trail"></span> Dhunche</div>
+  </div>
+  <button class="cta" id="start"><span class="gem"></span><span id="depart">Begin ride</span><span class="gem"></span></button>
+  <button id="guide" class="link">How to play</button>
+ </section>
+ <button id="style" class="style"><span id="weave"></span><span><small>Saddle</small><strong id="look">Ember</strong></span><svg viewBox="0 0 24 24"><path d="M6 8h13m-4-4 4 4-4 4M18 16H5l4 4m-4-4 4-4"/></svg></button>
+ <button class="link credit" id="credits">Credits</button>
+ <div id="record" hidden></div>
+</main>
+<section id="hud" hidden>
+ <div class="count dark"><svg><use href="#bellIcon"/></svg><strong id="count">0</strong><span>/ 12</span></div>
+ <div class="progress dark">
+  <div class="progressTitle"><span id="zone">River</span><span id="numbers">0 / 48</span></div>
+  <div id="line"><div id="bar"></div><i></i><i></i></div>
+ </div>
+ <button class="pause dark" id="pause" aria-label="Pause game"><b></b><b></b></button>
+ <div id="notice" role="status" hidden></div>
+ <div id="teaching"><span class="desktop"><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to steer</span><span class="touch">Tap either side to steer</span><span class="rule">Collect bells to repair gaps</span></div>
+ <button class="pad dark" id="left" aria-label="Move one lane left"><span></span></button><button class="pad dark" id="right" aria-label="Move one lane right"><span></span></button>
+</section>
+<div id="modal" hidden>
+ <section class="card" role="dialog" aria-modal="true" aria-labelledby="result">
+  <svg class="seal"><use href="#sunpeak"/></svg>
+  <div class="over" id="eyebrow">LEG 01</div>
+  <h2 id="result"></h2><div id="detail"></div>
+  <button id="silk" class="cta" hidden>Carry silk</button>
+  <button class="cta" id="action"></button>
+  <button class="link" id="back">Main menu</button>
+ </section>
+</div>
+<script>APP_HERE</script>
+</body></html>
