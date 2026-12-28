@@ -22,3 +22,11 @@ The browser saves the market, chosen load and settled purse under `yakline.ledge
 - `npm test` runs deterministic simulations and ledger checks. For rendered tests install Python Playwright and its Chromium browser, then run `python tests/browser.py smoke` and `python tests/trip.py` after building. Set CHROMIUM to an existing executable if needed. Set SOFTWARE=1 for SwiftShader. The round-trip test uses synthetic frame times and does not measure performance.
 
 See [credits](CREDITS.md) for asset provenance and license notices.
+
+## v0.4 · The shrine crossing
+
+Two pack yaks follow the leader at 3.2 and 6.4 world units behind. Each has its own animation mixer. Their position follows a short history of the leader's path, so the rear animals enter a turn later. Only the lead yak collects bells or spends them on repairs. Repairs stay in place until the leg ends.
+
+On the return leg, tap **Rest at shrine** or press **R** during rows 8–12. Resume when ready. The fog lifts and the caravan moves 20% slower from the start of row 13 until reaching row 29. Ride past the shrine to keep the faster pace. This choice resets on retry and never changes your cargo or bell balance.
+
+The game's version is 0.4.0. The earlier package metadata used the default 1.0.0. Existing ledger saves are compatible.

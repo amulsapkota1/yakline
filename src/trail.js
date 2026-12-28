@@ -51,3 +51,31 @@ export function banks(p,r,random,returning){
   }
  }
 }
+
+// A wayside shrine on the uphill shoulder, outside the three lanes.
+export function shrine(p,returning){
+ const side=returning?1:-1;
+ const center=point(12.65*GAP,side*4.15,.66);
+ function stone(height,width,depth,thickness,color){
+  p.cube(center.x,center.y+height,center.z,width,thickness,depth,color);
+ }
+ stone(-.18,2.18,2.6,.54,0x675349);
+ stone(.18,1.92,2.15,.24,0xd8c3a3);
+ stone(.55,1.52,1.72,.55,0x943320);
+ stone(1.26,1.33,1.44,.88,0xffedce);
+ stone(1.77,1.68,1.78,.15,0x772d20);
+ for(let i=0;i<8;i++){
+  const w=1.3-.15*i;
+  stone(1.92+i*.14,w,w,.145,i%2?0xe3a63e:0xbc7629);
+ }
+ for(const face of [-1,1]){
+  p.cube(center.x,center.y+1.24,center.z+face*.74,.68,.62,.08,0x572522);
+  p.cube(center.x,center.y+1.24,center.z+face*.79,.44,.44,.04,0x35272a);
+ }
+ for(let i=-2;i<=2;i++){
+  const x=center.x-side*.92,z=center.z+i*.42;
+  p.cube(x,center.y+.46,z,.22,.35,.24,0x9c6434);
+  p.cube(x,center.y+.68,z,.13,.12,.13,0xffdf66);
+ }
+ return center;
+}

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {banks,district} from './trail.js';
+import {banks,district,shrine} from './trail.js';
 import {vec,group,sin,cos,PI,tau,rng,oval,ring,cyl,batch} from './shape.js';
 import {GAP,LANE,END,point,pitch,Paint,woodInk} from './valley.js';
 const rope=0x6b4329, iron=0x352e33, ochre=0xdf953a;
@@ -148,6 +148,11 @@ export function bridge(scene,soft,course,returning){
   garland(point(d,-rails,tall?4.29:4.11),point(d,rails,tall?4.29:4.11),14,.65,.427,Math.floor(d+100)%5)
  }
  for(const s of [-1,1])garland(point(-.87*GAP,s*rails,4.28),point(1.36*GAP,s*rails,4.41),16,1.32,.52);
+ const shrinePos=shrine(paint,returning);
+ const lamp=new T.Sprite(new T.SpriteMaterial({map:soft,color:0xffae42,
+  transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+ lamp.position.copy(shrinePos).add(vec(returning?-.96:.96,.76,0));
+ scene.add(lamp);
  const time={value:0};
  const cloth=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
  cloth.onBeforeCompile=shader=>{
@@ -167,6 +172,8 @@ export function bridge(scene,soft,course,returning){
    g.visible=shade.visible=r>row&&r*GAP-dist<61;
    if(g.visible){g.position.y=base+sin(t*3.7+r)*.083;body.rotation.y=sin(t*2)*.7;body.rotation.z=.14*sin(t*3+r);halo.scale.setScalar(1+sin(t*3.7+r)*.046)}
   }
+  lamp.visible=Math.abs(dist-12.65*GAP)<32;
+  lamp.scale.setScalar(1.8+.09*sin(11*t)+.08*sin(17*t));
   time.value=t;
  }};
 }

@@ -1,7 +1,7 @@
 import {COURSE} from './course.js';
 
 export const inbound = {
- ...COURSE,
+ ...COURSE, shrine:true,
  rows: COURSE.rows.map(row=>[...row].reverse().join('')),
  speeds:[1.16,1.44,1.72]
 };

@@ -22,6 +22,11 @@ with sync_playwright() as p:
           function steer(){
             const r=window.yakline;
             if(r.state!=='run')return;
+            if(back && r.row===10 && !r.rested){
+              document.getElementById('rest').click();
+              if(window.yakline.menu!=='rest') throw Error('No rest dialog');
+              document.getElementById('action').click();
+            }
             const target=back?3-path[r.row]:path[r.row]-1;
             if(target!==r.lane)document.getElementById(target>r.lane?'right':'left').click();
             requestAnimationFrame(steer);
@@ -38,6 +43,7 @@ with sync_playwright() as p:
     ready(t)
     t.click('#start')
     drive('silk',True)
+    assert t.evaluate('yakline.rested')
     assert t.evaluate('yakline.ledger.coins===76 && yakline.ledger.trips===1')
     ready(t)
     assert t.evaluate("yakline.ledger.stage==='out' && yakline.ledger.coins===76")

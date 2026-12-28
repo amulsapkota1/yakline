@@ -2,9 +2,22 @@ import {COURSE} from './course.js';
 // Gameplay runs on fractional rows. Never infer a hit from a rendered transform.
 export class Ride {
  constructor(course=COURSE){this.course=course;this.reset();this.state='ready'}
- reset(){this.state='run';this.lane=1;this.row=0;this.distance=0;this.bells=0;this.repairs=0}
+ reset(){this.rested=false;this.state='run';this.lane=1;this.row=0;this.distance=0;this.bells=0;this.repairs=0}
  steer(dir){if(this.state==='run')this.lane=Math.max(0,Math.min(2,this.lane+dir))}
- get speed(){return this.course.speeds[Math.min(2,Math.floor(this.row/16))]}
+ get canRest(){
+  return this.course.shrine && this.state==='run' && !this.rested && this.row>=8 && this.row<=12;
+ }
+ rest(){
+  if(!this.canRest)return false;
+  this.rested=true;
+  this.state='pause';
+  return true;
+ }
+ get calm(){return this.rested && this.row>=13 && this.row<29}
+ get speed(){
+  const pace=this.course.speeds[Math.min(2,Math.floor(this.row/16))];
+  return this.calm?pace*.8:pace;
+ }
  advance(dt,notify=()=>{}){
   while(dt>1e-9 && this.state==='run'){
    const until=(this.row+1-this.distance)/this.speed;

@@ -1,12 +1,13 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {vec,rod,cyl,box,oval,group,batch,ring,PI,sin,cos,abs} from './shape.js';
+import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import model from '../assets/yak.glb';
 const dark=0x282237,boot=0x452029,skin=0xae6043,wood=0x60271a,red=0xc02a15,blue=0x125f64,fur=0xe6bf85,gold=0xffad36;
 export async function caravan(scene,soft){
- const root=group(scene);
  const gltf=await new GLTFLoader().parseAsync(model.buffer.slice(model.byteOffset,model.byteOffset+model.byteLength),'');
- const yak=gltf.scene;
+ return [gltf.scene,clone(gltf.scene),clone(gltf.scene)].map((yak,index)=>{
+ const root=group(scene);
  root.add(yak);
  yak.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material.metalness=0;o.material.roughness=1;o.material.normalScale.set(.67,.67)}});
  const mix=new T.AnimationMixer(yak);
@@ -50,6 +51,8 @@ export async function caravan(scene,soft){
  rod(seat,0x27666a,vec(-.32,.166,-.30),vec(.32,.166,-.30),.092,.092,16);
  for(let x of [-.268,-.17,.17,.268])rod(seat,fur,vec(x,.166,-.30),vec(x+.019,.166,-.30),.095);
  // Nima wears a wool travelling coat, scarf, felt hat and cross-body bag.
+ const scarf=group(body,-.097,.437,-.098);
+ if(!index){
  oval(seat,dark,0,.176,0,.19,.119,.17);
  oval(body,blue,0,.208,.014,.195,.265,.132);
  cyl(body,0x18464c,0,.096,0,.153,.21,.18,16).scale.z=.8;
@@ -85,9 +88,14 @@ export async function caravan(scene,soft){
  oval(body,red,0,.427,.016,.168,.066,.16);
  oval(body,0xe34c1c,0,.457,.011,.145,.039,.137);
  oval(body,red,-.098,.433,-.11,.063,.048,.056);
- const scarf=group(body,-.097,.437,-.098);
+ }else{
+  for(const side of [-1,1]){
+   oval(body,index===1?0xd5b37d:0x976348,side*.155,.07,.06,.17,.18,.32);
+   box(body,wood,side*.155,.22,.06,.31,.034,.04);
+  }
+ }
  let part=scarf;const stream=[];
- for(let i=0;i<9;i++){
+ for(let i=0;i<(index?0:9);i++){
   part=group(part,0,0,i?-.079:0);stream.push(part);
   box(part,i===7?gold:i%2?red:0xe23c1a,0,0,-.042,.105-i*.004,.015,.095);
  }
@@ -103,7 +111,7 @@ export async function caravan(scene,soft){
  return {root,style(moon){fabrics[0].visible=!moon;fabrics[1].visible=moon},
  update(dt,t,riding,speed,lean){
   const next=riding?(speed>4.65?clips.Run:clips.Trot):clips.Idle;
-  if(next!==current){current.fadeOut(.225);current=next.reset().fadeIn(.225).play()}
+  if(next!==current){current.fadeOut(.225);current=next.reset().fadeIn(.225).play();current.time=index*.29*current.getClip().duration}
   current.timeScale=riding?speed/(current===clips.Run?4.82:3.29):1;
   mix.update(dt);
   const phase=2*PI*current.time/current.getClip().duration;
@@ -114,4 +122,5 @@ export async function caravan(scene,soft){
    stream[i].rotation.z=.12*sin(t*4+.6*i);
   }
  }};
+ });
 }
